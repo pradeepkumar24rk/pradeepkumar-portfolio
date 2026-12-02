@@ -1,77 +1,101 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import "./Message.css";
-import { useState } from "react";
-import { motion } from "framer-motion";
 
 const Message = () => {
   const form = useRef();
-  const [done, setDone] = useState(false);
-  const sendEmail = (e) => {
-    e.preventDefault();
+  const [status, setStatus] = useState("idle");
+
+  const sendEmail = (event) => {
+    event.preventDefault();
+    setStatus("sending");
 
     emailjs
       .sendForm(
         "service_p543dm4",
         "template_ze1o4em",
         form.current,
-        "wclBmHQ3Zqcpy_Ojh"
+        "3G-GCiUTQ6B043c9f"
       )
       .then(
-        (result) => {
-          console.log(result.text);
-          setDone("true");
-        },
+        () => setStatus("sent"),
         (error) => {
-          console.log(error.text);
+          console.error(error.text);
+          setStatus("error");
         }
       );
   };
-  const transition = { duration: 5, type: "spring" };
+
   return (
-    <div className="message" id="Contact">
-      <motion.div
-        initial={{ left: "-20%" }}
-        whileInView={{ left: "0%" }}
-        transition={transition}
-        className="m-left"
-      >
-        <span className="l1">Get in touch</span>
-        <span className="l2">Contact me</span>
-        <div
-          className="blur s-blurl"
-          style={{ background: "var(--purple)" }}
-        ></div>
-      </motion.div>
-      <motion.div
-        initial={{ bottom: "-20%" }}
-        whileInView={{ bottom: "0%" }}
-        transition={transition}
-        className="m-right"
-      >
-        <form ref={form} onSubmit={sendEmail}>
+    <section
+      className="section message"
+      id="Contact"
+      aria-labelledby="contact-title"
+    >
+      <div className="contact-intro">
+        <p className="section-kicker">Have a project in mind?</p>
+        <h2 id="contact-title">
+          Let’s make
+          <br />
+          <span>something useful.</span>
+        </h2>
+        <p>
+          I’m looking for opportunities to grow as a web and iOS developer.
+          Tell me a little about what you’re working on.
+        </p>
+        <a className="contact-email" href="mailto:pradeepkumar24rk@gmail.com">
+          pradeepkumar24rk@gmail.com
+        </a>
+      </div>
+      <form className="contact-form" ref={form} onSubmit={sendEmail}>
+        <div className="form-field">
+          <label htmlFor="contact-name">Your name</label>
           <input
+            id="contact-name"
             type="text"
             name="user_name"
-            className="user"
+            autoComplete="name"
             placeholder="Name"
+            required
           />
+        </div>
+        <div className="form-field">
+          <label htmlFor="contact-email">Email address</label>
           <input
+            id="contact-email"
             type="email"
             name="user_email"
-            className="user"
-            placeholder="Email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            required
           />
-          <textarea name="message" className="user" placeholder="Message" />
-          <input type="submit" value="send" className="button" />
-          <span>{done && "Thanks for contacting me!"}</span>
-          <div
-            className="blur c-blurl"
-            style={{ background: "var(--purple)" }}
-          ></div>
-        </form>
-      </motion.div>
-    </div>
+        </div>
+        <div className="form-field">
+          <label htmlFor="contact-message">How can I help?</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            placeholder="Tell me about your project or opportunity..."
+            rows="5"
+            required
+          />
+        </div>
+        <button className="button contact-submit" type="submit" disabled={status === "sending"}>
+          {status === "sending" ? "Sending..." : "Send message"}
+          {status !== "sending" && <span aria-hidden="true">↗</span>}
+        </button>
+        {status === "sent" && (
+          <p className="form-status" role="status">
+            Thanks for reaching out. I’ll be in touch soon.
+          </p>
+        )}
+        {status === "error" && (
+          <p className="form-status form-status--error" role="alert">
+            Your message couldn’t be sent. Please try again or email me directly.
+          </p>
+        )}
+      </form>
+    </section>
   );
 };
 

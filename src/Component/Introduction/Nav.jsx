@@ -1,77 +1,89 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Nav.css";
-import { Link } from "react-scroll";
 import { AiOutlineMenu } from "react-icons/ai";
 import { GrClose } from "react-icons/gr";
-import { useState } from "react";
+import { Link } from "react-router-dom";
+import scrollToSection from "../../scrollToSection";
+
+const links = [
+  ["About", "About"],
+  ["Skills", "Skills"],
+  ["Experience", "Experience"],
+  ["Projects", "Project"],
+  ["Achievements", "Achievement"],
+  ["Contact", "Contact"],
+];
+
 const Nav = () => {
-  const [nav, setnav] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
+
+  const closeNav = () => setNavOpen(false);
+  const handleSectionClick = (event, target) => {
+    event.preventDefault();
+    closeNav();
+    scrollToSection(target);
+  };
+
   return (
-    <div className="Nav" id="Home">
-      <div className="nav-left">
-        <div className="nav-name">
-          PRA<span>DEEP</span>
-        </div>
-      </div>
-      <div className="nav-right">
-        <div className="nav-list">
-          <ul>
-            <Link spy={true} to="Home" smooth={true}>
-              <li>Home</li>
-            </Link>
-            <Link spy={true} to="About" smooth={true}>
-              <li>About</li>
-            </Link>
-            <Link spy={true} to="Skills" smooth={true}>
-              <li>Skill</li>
-            </Link>
-            <Link spy={true} to="Project" smooth={true}>
-              <li>Project</li>
-            </Link>
-            <Link spy={true} to="Achievement" smooth={true}>
-              <li>Achievement</li>
-            </Link>
-            <Link spy={true} to="Contact" smooth={true}>
-              <li>Contact</li>
-            </Link>
-          </ul>
-        </div>
-        <div className="icon">
-          {nav ? (
-            <GrClose size={40} onClick={() => setnav(false)} />
-          ) : (
-            <AiOutlineMenu size={40} onClick={() => setnav(true)} />
-          )}
-        </div>
-      </div>
-      <div className="Res-Nav">
-        {nav && (
-          <div className="Menu">
-            <ul>
-              <Link spy={true} to="Home" smooth={true}>
-                <li>Home</li>
-              </Link>
-              <Link spy={true} to="About" smooth={true}>
-                <li>About</li>
-              </Link>
-              <Link spy={true} to="Skills" smooth={true}>
-                <li>Skill</li>
-              </Link>
-              <Link spy={true} to="Project" smooth={true}>
-                <li>Project</li>
-              </Link>
-              <Link spy={true} to="Achievement" smooth={true}>
-                <li>Achievement</li>
-              </Link>
-              <Link spy={true} to="Contact" smooth={true}>
-                <li>Contact</li>
-              </Link>
-              <a href="https://drive.google.com/file/d/1H0AZ2Q8G81IHQlhZip6R9JWIWMdaUaYC/view?usp=sharing" target="_blank" rel="noreferrer"><li>Resume</li></a>
-            </ul>
-          </div>
+    <nav className="Nav" aria-label="Main navigation">
+      <Link
+        className="nav-brand"
+        to="/"
+        onClick={(event) => handleSectionClick(event, "Home")}
+      >
+        <span className="nav-brand-mark" aria-hidden="true">
+          P.
+        </span>
+        <span className="nav-brand-copy">
+          <strong>Pradeepkumar</strong>
+          <span>Developer portfolio</span>
+        </span>
+      </Link>
+      <button
+        className="nav-toggle"
+        type="button"
+        aria-label={navOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={navOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setNavOpen((isOpen) => !isOpen)}
+      >
+        {navOpen ? (
+          <GrClose size={22} aria-hidden="true" />
+        ) : (
+          <AiOutlineMenu size={24} aria-hidden="true" />
         )}
+      </button>
+      <div
+        className={`nav-links${navOpen ? " is-open" : ""}`}
+        id="primary-navigation"
+      >
+        <ul>
+          {links.map(([label, target]) => (
+            <li key={target}>
+              <a
+                href={`#${target}`}
+                onClick={(event) => handleSectionClick(event, target)}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <Link to="/blog" onClick={closeNav}>
+              Blog
+            </Link>
+          </li>
+        </ul>
+        <a
+          className="nav-resume"
+          href="https://drive.google.com/file/d/1H0AZ2Q8G81IHQlhZip6R9JWIWMdaUaYC/view?usp=sharing"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Resume <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </div>
+    </nav>
   );
 };
 

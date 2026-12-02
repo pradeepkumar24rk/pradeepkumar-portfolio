@@ -1,57 +1,106 @@
 import React from "react";
-import ParticlesBackground from "../ParticlesBackground";
+import { useReducedMotion } from "framer-motion";
+import { Parallax } from "react-parallax";
+import img from "../../img/about.jpg";
 import "./Introduction.css";
 import Nav from "./Nav";
-import Typewriter from "typewriter-effect";
-
+import scrollToSection from "../../scrollToSection";
 
 const Introduction = () => {
-  var typewriter = new Typewriter(Introduction, {
-    loop: 0,
-    delay: 1,
-    cursorClassName: "cursorSize",
-  });
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <>
-      <ParticlesBackground />
-      <div className="Introduct">
+    <Parallax
+      className="hero-parallax-scene"
+      bgImage={img}
+      bgImageAlt=""
+      bgImageStyle={{ opacity: 0.1, filter: "grayscale(100%) blur(2px)" }}
+      strength={180}
+      disabled={prefersReducedMotion}
+    >
+      <header className="Introduct" id="Home">
         <Nav />
-
-        <div className="Introduction">
-          <Typewriter
-            onInit={(typewriter) => {
-              typewriter.typeString(
-                '<span style="font-size:2rem">Welcome To My Portfolio</span><br>'
-              );
-
-              typewriter.typeString(
-                "<span style='margin-left:20px;font-size:2rem'>Hi, I'm <span style='color:var(--blue);font-size:2rem;font-weight:bold'>PRADEEPKUMAR</span></span><br>"
-              );
-
-              typewriter.typeString(
-                "<span style='margin-top:20px'>Full Stack web Developer</span><br>"
-              );
-
-              // typewriter.typeString("<span style=''>experience in </span>");
-
-              // typewriter.typeString(
-              //   "<strong style='font-weight:bold'>web development</strong><br>"
-              // );
-
-              typewriter.typeString("<span style=''>and</span><br>");
-              typewriter.typeString(
-                "<span >iOS Software Developer</span><br><br>"
-              );
-              typewriter
-                .typeString(
-                  '<button class="learn-more"><span class="circle" aria-hidden="true"><span class="icon arrow"></span></span><span class="button-text"><a href="https://drive.google.com/file/d/1OXK2nVamVYYJazoQMk9_LW8itqfiIny0/view?usp=drive_link" target="_blank">Explore me</a></span></button>'
-                )
-                .start();
-            }}
-          />
+        <div className="hero-content">
+          <div className="hero-copy">
+            <p className="eyebrow">
+              <span className="status-dot" aria-hidden="true" />
+              System Engineer · Tata Consultancy Services
+            </p>
+            <h1>
+              Thoughtful software,
+              <br />
+              <span>built for people.</span>
+            </h1>
+            <p className="hero-summary">
+              I’m a backend-focused software engineer with nearly two years at
+              TCS. I build Node.js and TypeScript services, REST and SOAP
+              integrations, secure streaming APIs, and AWS serverless
+              applications, with additional experience in React and native
+              iOS.
+            </p>
+            <div className="hero-actions">
+              <a
+                className="button"
+                href="#Project"
+                onClick={(event) => {
+                  event.preventDefault();
+                  scrollToSection("Project");
+                }}
+              >
+                Explore my work <span aria-hidden="true">↘</span>
+              </a>
+              <a
+                className="button button--quiet"
+                href="https://drive.google.com/file/d/1H0AZ2Q8G81IHQlhZip6R9JWIWMdaUaYC/view?usp=sharing"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View resume <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <nav className="hero-socials" aria-label="Social profiles">
+              <a
+                href="https://github.com/pradeepkumar24rk"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+              <span aria-hidden="true">/</span>
+              <a
+                href="https://www.linkedin.com/in/pradeepkumar-r-520520202/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn
+              </a>
+            </nav>
+          </div>
+          <div className="hero-portrait">
+            <div className="portrait-frame">
+              <img src={img} alt="Pradeepkumar, System Engineer at TCS" />
+            </div>
+            <p className="portrait-caption">
+              <span>Pradeepkumar</span>
+              <span>System Engineer · Web · iOS</span>
+            </p>
+            <span className="portrait-index" aria-hidden="true">
+              01 / 06
+            </span>
+          </div>
         </div>
-      </div>
-    </>
+        <a
+          className="scroll-cue"
+          href="#About"
+          onClick={(event) => {
+            event.preventDefault();
+            scrollToSection("About");
+          }}
+        >
+          Scroll to discover <span aria-hidden="true">↓</span>
+        </a>
+      </header>
+    </Parallax>
   );
 };
 

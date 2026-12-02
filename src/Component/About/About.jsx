@@ -1,52 +1,39 @@
 import React from "react";
-import img from "../../img/about.jpg";
 import "./About.css";
-import { motion } from "framer-motion";
 
 const About = () => {
-  const transition = { duration: 3, type: "spring" };
   return (
-    <div className="about" id="About">
-      <motion.div
-        initial={{ left: "-50%" }}
-        whileInView={{ left: "15%" }}
-        transition={{ duration: 5, type: "spring" }}
-        className="a-left"
-      >
-        <img src={img} alt="" srcset="" />
-      </motion.div>
-      <div className="a-right">
-        <motion.div
-          initial={{ right: "-10%" }}
-          whileInView={{ right: "0%" }}
-          transition={transition}
-          className="a-r"
-        >
-          <span>About Me</span>
-          <span>
-            Developer
-          </span>
-          <span>
-            Hello! I'm Pradeepkumar, a final year student at M. Kumarasamy
-            College of Engineering, graduating this year. Eager to start my
-            career, I seek opportunities to grow as a Full Stack Developer. I've
-            worked on various projects involving
-            <b>
-              {" "}
-              Swift, MongoDB, ExpressJS, ReactJS, and NodeJS{" "}
-            </b>
-            gaining valuable experience through internships at{" "}
-            <b>Mkcsdigital and InterDeccaan Solutions</b>. In my free time, I
-            enjoy playing cricket and staying up-to-date with the latest
-            developments in Full Stack Development.
-          </span>
-        </motion.div>
-        <div
-          className="blur a-blurl"
-          style={{ background: "var(--purple)" }}
-        ></div>
+    <section className="section about" id="About" aria-labelledby="about-title">
+      <div className="about-aside">
+        <p className="section-kicker">A little about me</p>
+        <h2 id="about-title">
+          Curiosity turns into
+          <br />
+          <span>things people can use.</span>
+        </h2>
       </div>
-    </div>
+      <div className="about-copy">
+        <p>
+          I’m Pradeepkumar, a backend-focused software engineer with nearly
+          two years of experience building Node.js and TypeScript services,
+          REST and SOAP integrations, secure streaming APIs, and AWS
+          serverless applications at Tata Consultancy Services.
+        </p>
+        <p>
+          I work with Redis caching, authentication and RBAC, and LLM-based
+          agents built with LangChain, LangGraph, and AWS Bedrock. I also bring
+          experience building React dashboards and native iOS applications.
+        </p>
+        <article className="about-education">
+          <div>
+            <p className="about-education-kicker">Education</p>
+            <h3>M. Kumarasamy College of Engineering</h3>
+            <p>Bachelor of Engineering, Computer Science and Engineering</p>
+          </div>
+          <time dateTime="2024">2020 - 2024</time>
+        </article>
+      </div>
+    </section>
   );
 };
 

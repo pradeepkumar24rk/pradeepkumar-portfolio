@@ -1,27 +1,157 @@
-.Experience{
-    color: var(--blue);
-    background-color: rgb(48, 46, 46);
-    flex-direction: column;
-    padding: 2rem 0;
-}
-.Timeline{
-    margin-top: 4rem;
-    display: flex;
-    justify-content: center;
-    /* align-items: center; */
-    margin:0 10rem;
+.experience {
+  border-bottom: 1px solid var(--color-border);
 }
 
-@media only screen and (max-width:600px){
-    .Experience{
-        margin-top: 5rem;
-    }
-    .Timeline {
-        padding-bottom: 3rem;
-        display: flex;
-        justify-content: start;
-        /* word-wrap: break-word */
-        margin:0 2rem;
-    
-    }
+.experience-list {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-list::before {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 1rem;
+  left: 0.37rem;
+  width: 1px;
+  background: var(--color-border);
+  content: "";
+}
+
+.experience-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.experience-item:last-child {
+  padding-bottom: 0;
+}
+
+.experience-marker {
+  position: relative;
+  z-index: 1;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-top: 0.45rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.experience-details {
+  padding: 0 0 1.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.experience-subheading {
+  max-width: 850px;
+  margin: 3rem auto 1.25rem;
+  color: var(--color-text);
+  font-size: 1.35rem;
+}
+
+.experience-item:last-child .experience-details {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.experience-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.experience-title-row h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.15rem;
+}
+
+.experience-title-row time {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+  font-family: "Courier New", monospace;
+  font-size: 0.78rem;
+}
+
+.experience-role {
+  margin: 0.5rem 0 0;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.experience-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.experience-project {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+
+.experience-project:first-child {
+  grid-column: 1 / -1;
+}
+
+.experience-project h4 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.experience-project-description {
+  margin: 0.35rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+}
+
+.experience-project-stack {
+  margin: 0.75rem 0 0;
+  color: var(--color-accent);
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+}
+
+.experience-highlights {
+  margin: 0.8rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.experience-highlights li + li {
+  margin-top: 0.45rem;
+}
+
+.experience-highlights li::marker {
+  color: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .experience-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-project:first-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .experience-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
 }

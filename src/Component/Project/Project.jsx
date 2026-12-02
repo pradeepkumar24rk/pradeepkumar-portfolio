@@ -1,41 +1,38 @@
 import React from "react";
+import { useReducedMotion } from "framer-motion";
 import "./Project.css";
 import Projects from "./Projects";
 import { project } from "../../data";
-import { Carousel } from "@mantine/carousel";
-
 
 const Project = () => {
-  
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <div className="project" id="Project">
-      <div className="head">
-        <h1 style={{ textTransform: "uppercase" }}>Projects</h1>
+    <section
+      className="section project"
+      id="Project"
+      aria-labelledby="projects-title"
+    >
+      <div className="section-heading">
+        <p className="section-kicker">Selected work</p>
+        <h2 id="projects-title">Projects built with purpose</h2>
+        <p>A few things I’ve designed, developed, and learned from.</p>
       </div>
-      <Carousel
-        slideSize="10%"
-        height={500}
-        slideGap="xl"
-        dragFree
-        withControls={true}
-        className="carousel"
-      >
-        {project.map((data) => {
-          return (
-            <Carousel.Slide>
-              <Projects
-                img={data.img}
-                name={data.name}
-                describe={data.describe}
-                link={data.slink}
-                demo={data.demo}
-              />
-            </Carousel.Slide>
-            // console.log(data);
-          );
-        })}
-      </Carousel>
-    </div>
+      <div className="project-grid">
+        {project.map((item, index) => (
+          <Projects
+            key={item.name}
+            index={index}
+            prefersReducedMotion={prefersReducedMotion}
+            img={item.img}
+            name={item.name}
+            describe={item.describe}
+            link={item.slink}
+            demo={item.demo}
+          />
+        ))}
+      </div>
+    </section>
   );
 };
 

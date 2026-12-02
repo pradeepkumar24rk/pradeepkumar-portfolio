@@ -1,58 +1,100 @@
-import React from 'react'
-import './Skill.css'
-import {HiBadgeCheck} from 'react-icons/hi';
-// import {motion} from 'framer-motion'
+import React from "react";
+import "./Skill.css";
+import { HiBadgeCheck } from "react-icons/hi";
+
+const skillGroups = [
+  {
+    title: "Languages",
+    skills: ["TypeScript", "JavaScript", "Python", "Java", "Swift"],
+  },
+  {
+    title: "Backend & APIs",
+    skills: [
+      "Node.js (Streams)",
+      "Express.js",
+      "Fastify",
+      "REST",
+      "SOAP",
+      "GraphQL",
+      "Webhooks",
+      "RPC",
+      "Socket.io",
+    ],
+  },
+  {
+    title: "Databases & caching",
+    skills: ["MySQL", "MongoDB", "DynamoDB", "Redis", "Prisma"],
+  },
+  {
+    title: "Cloud & AI",
+    skills: [
+      "AWS Lambda",
+      "API Gateway",
+      "Amazon S3",
+      "CloudWatch",
+      "AWS Bedrock",
+      "LLMs",
+      "LangChain",
+      "LangGraph",
+      "Prompt Engineering",
+    ],
+  },
+  {
+    title: "Security",
+    skills: ["Microsoft Authentication", "Role-Based Access Control (RBAC)"],
+  },
+  {
+    title: "Frontend & mobile",
+    skills: [
+      "React.js",
+      "Next.js",
+      "Redux",
+      "Tailwind CSS",
+      "Swift",
+      "SwiftUI",
+      "UIKit",
+      "React Native",
+    ],
+  },
+  {
+    title: "Tools",
+    skills: ["Git", "GitHub", "Bitbucket", "Docker"],
+  },
+  {
+    title: "Familiar with",
+    familiar: true,
+    skills: ["Elasticsearch", "Apache Kafka", "RabbitMQ"],
+  },
+];
 
 const Skill = () => {
-    
   return (
-    <div className='skill' id='Skills'>
+    <section className="section skill" id="Skills" aria-labelledby="skills-title">
+      <div className="section-heading">
+        <p className="section-kicker">Tools I work with</p>
+        <h2 id="skills-title">Skills & technologies</h2>
+        <p>Technologies from backend, cloud, AI, frontend, and mobile development.</p>
+      </div>
+      <div className="skill-body">
+        {skillGroups.map((group) => (
+          <article
+            className={`skill-card${group.familiar ? " skill-card--familiar" : ""}`}
+            key={group.title}
+          >
+            <h3>{group.title}</h3>
+            <ul className="skill-list">
+              {group.skills.map((skill) => (
+                <li key={skill}>
+                  <HiBadgeCheck aria-hidden="true" />
+                  <span>{skill}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+};
 
-        <div className='head'>
-            <h1 style={{textTransform:"uppercase"}}>What Skills I have</h1>
-        </div>
-
-        <div className='skill-body'>
-            <div className='front-end'>
-                <h6>Frontend Development</h6>
-                <div className='lang'>
-                    <ul>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}} />HTML</li>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}} />JavaScript</li>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}} />Java</li>
-                    </ul>
-                    <ul>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}}/>CSS</li>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}}/>Mantine UI</li>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}}/>React js</li>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}}/>Swift</li>
-       
-                    </ul>
-                
-                </div>
-            </div>
-            
-            <div className='back-end'>
-                <h6>Backend Development</h6>
-                <div className='lang'>
-                    <ul>
-                    <li><HiBadgeCheck style={{color:'#2fe27a'}}/>Node js</li>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}}/>Express js</li>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}}/>PHP</li>
-
-                    </ul>
-                    <ul>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}}/>RESTFULL API</li>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}}/>MongoDB</li>
-                        <li><HiBadgeCheck style={{color:'#2fe27a'}}/>MySQL</li>
-                    </ul>
-                
-                </div>
-            </div>
-        </div>
-
-    </div>
-  )
-}
-
-export default Skill
+export default Skill;

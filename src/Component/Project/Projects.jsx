@@ -1,48 +1,55 @@
-import { Button, Card, Group, Image, Text } from "@mantine/core";
 import React from "react";
 import { AiFillGithub } from "react-icons/ai";
 import { FaPager } from "react-icons/fa";
+import { Parallax } from "react-parallax";
 
-const Projects = (props) => {
+const Projects = ({
+  index,
+  img,
+  name,
+  describe,
+  link,
+  demo,
+  prefersReducedMotion,
+}) => {
+  const titleId = `project-title-${index}`;
+
   return (
-    <Card shadow="sm" padding="lg" radius="md" withBorder w={350} bg={"#302E2E"}>
-      <Card.Section>
-        <Image src={props.img} height={180} alt="Norway" />
-      </Card.Section>
-
-      <Group position="apart" mt="md" mb="xs">
-        <Text weight={500} color="#2fe27a">{props.name}</Text>
-      </Group>
-      <Group h={150}>
-      
-      <Text size="sm" color="dimmed">
-        {props.describe}
-      </Text>
-      </Group>
-
-      <Group grow>
-        <Button
-            component="a"
-          variant="light"
-          color="green"
-          mt="md"
-          radius="md"
-          href={props.link}
+    <article className="project-card" aria-labelledby={titleId}>
+      <div className="project-image">
+        <Parallax
+          className="project-preview-parallax"
+          bgImage={img}
+          bgImageAlt={`${name} project preview`}
+          strength={70}
+          disabled={prefersReducedMotion}
+          lazy
         >
-          <AiFillGithub />
-        </Button>
-        <Button
-        component="a"
-          variant="light"
-          color="green"
-          mt="md"
-          radius="md"
-          href={props.demo}
-        >   
-          <FaPager />
-        </Button>
-      </Group>
-    </Card>
+          <div className="project-preview-spacer" aria-hidden="true" />
+        </Parallax>
+        <span className="project-number" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+      <div className="project-content">
+        <h3 id={titleId}>{name}</h3>
+        <p>{describe.trim()}</p>
+        <div className="project-links">
+          {link && (
+            <a href={link} target="_blank" rel="noreferrer">
+              <AiFillGithub aria-hidden="true" />
+              <span>Source code</span>
+            </a>
+          )}
+          {demo && (
+            <a href={demo} target="_blank" rel="noreferrer">
+              <FaPager aria-hidden="true" />
+              <span>Live project</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   );
 };
 

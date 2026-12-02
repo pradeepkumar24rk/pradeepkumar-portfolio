@@ -5,15 +5,18 @@ import Slider from "./Slider";
 
 const Achievement = () => {
   return (
-    <div className="Achievement" id="Achievement">
-      <div className="achieve-head">
-        <h1>Achievement</h1>
+    <section
+      className="section Achievement"
+      id="Achievement"
+      aria-labelledby="achievement-title"
+    >
+      <div className="section-heading">
+        <p className="section-kicker">Learning beyond the screen</p>
+        <h2 id="achievement-title">Achievements & learning</h2>
+        <p>Certificates and milestones from the journey so far.</p>
       </div>
-
-      <div className="slider">
-        <Slider />
-      </div>
-    </div>
+      <Slider />
+    </section>
   );
 };
 

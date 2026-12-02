@@ -1,47 +1,30 @@
-.Achievement{
-    /* display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column; */
-    height: 100vh;
-    /* width: 100vh; */
-    margin-top: 50px;
-    overflow: hidden;
-    background-color: rgb(48, 46, 46);
-    
-}
-.achieve-head>h1{
-    font-size: 3rem;
-    text-transform: uppercase;
-    text-align: center;
-    color: var(--blue);
-    margin-top: 3rem;
-    margin-bottom: 4rem;
-}
-/* .achieve-cards{
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 80px;   
-    height: inherit;
-    
-} */
-.slider{
-  display: flex;
-    justify-content: center;
-    align-items: center;
+.Achievement {
+  border-bottom: 1px solid var(--color-border);
 }
 
-  @media only screen and (max-width:600px){
-  
-    .Achievement{
-      text-align: center;
-      height: 55vh;
-    }
-    .achieve-head>h1{
-      font-size: 40px;
-    }
-    .achieve-cards{
-      grid-template-columns: repeat(auto-fill,minmax(600px,1fr));
-    }
-  } 
-  
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.achievement-card {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+}
+
+.achievement-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f5f5f5;
+}
+
+@media (max-width: 600px) {
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+}
